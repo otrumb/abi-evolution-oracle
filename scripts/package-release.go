@@ -16,7 +16,7 @@ import (
 	"time"
 )
 
-const releaseVersion = "v0.1.0"
+const releaseVersion = "v0.1.1"
 
 var archiveTime = time.Date(1980, 1, 1, 0, 0, 0, 0, time.UTC)
 
@@ -43,8 +43,8 @@ func main() {
 	}
 
 	targets := []target{
-		{goos: "linux", binaryName: "abi-evolution-oracle", archive: "abi-evolution-oracle_0.1.0_linux_amd64.tar.gz"},
-		{goos: "windows", binaryName: "abi-evolution-oracle.exe", archive: "abi-evolution-oracle_0.1.0_windows_amd64.zip"},
+		{goos: "linux", binaryName: "abi-evolution-oracle", archive: "abi-evolution-oracle_0.1.1_linux_amd64.tar.gz"},
+		{goos: "windows", binaryName: "abi-evolution-oracle.exe", archive: "abi-evolution-oracle_0.1.1_windows_amd64.zip"},
 	}
 	for _, current := range targets {
 		if err := packageTarget(dist, current); err != nil {

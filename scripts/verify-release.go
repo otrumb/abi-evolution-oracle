@@ -20,8 +20,8 @@ import (
 )
 
 var archives = []string{
-	"abi-evolution-oracle_0.1.0_linux_amd64.tar.gz",
-	"abi-evolution-oracle_0.1.0_windows_amd64.zip",
+	"abi-evolution-oracle_0.1.1_linux_amd64.tar.gz",
+	"abi-evolution-oracle_0.1.1_windows_amd64.zip",
 }
 
 func main() {
