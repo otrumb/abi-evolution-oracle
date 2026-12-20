@@ -27,6 +27,13 @@ go install github.com/otrumb/abi-evolution-oracle/cmd/abi-evolution-oracle@v0.1.
 
 For a pinned source checkout:
 
+Current source requires Go 1.25.0 or newer. CI and release builds pin Go 1.27.5,
+a supported stable patch released on December 8, 2026, listed in the
+[Go release history](https://go.dev/doc/devel/release#go1.27).
+The module minimum is a compatibility floor, not a recommended security baseline;
+Go 1.25 is outside upstream support. Use Go 1.27.5 for source builds.
+These requirements describe current source, not the published v0.1.0 tag.
+
 ```bash
 export GOTOOLCHAIN=local
 export CGO_ENABLED=0
@@ -61,6 +68,12 @@ The recorded experiment uses:
 - Go 1.24.0 with `GOTOOLCHAIN=local` and `CGO_ENABLED=0`
 - go-ethereum and `abigen` v1.15.11
 - `jay-tank/abidiff` commit `c9488370c95cd0f9406d3fbec6aa26cc95c1f3b6`
+
+That Go version records the original experiment. Current source uses
+`golang.org/x/crypto` v0.52.0 and its required `golang.org/x/sys` v0.45.0.
+go-ethereum and the supplied `abigen` remain intentionally pinned to v1.15.11
+as compatibility references; this maintenance does not regenerate frozen corpus
+or evidence and does not resolve the separate go-ethereum security alerts.
 
 The checked-in evidence reports a technical score of 100/100 for this experiment.
 That score is experiment evidence, not market validation.
