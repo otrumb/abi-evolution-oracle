@@ -71,9 +71,10 @@ The recorded experiment uses:
 
 That Go version records the original experiment. Current source uses
 `golang.org/x/crypto` v0.52.0 and its required `golang.org/x/sys` v0.45.0.
-go-ethereum and the supplied `abigen` remain intentionally pinned to v1.15.11
-as compatibility references; this maintenance does not regenerate frozen corpus
-or evidence and does not resolve the separate go-ethereum security alerts.
+Current source uses go-ethereum v1.17.0. The independently supplied `abigen`
+remains pinned to v1.15.11 as the generation reference. Frozen corpus and
+evidence remain unchanged; local compatibility checks do not establish closure
+of the five pre-merge Dependabot alerts.
 
 The checked-in evidence reports a technical score of 100/100 for this experiment.
 That score is experiment evidence, not market validation.
@@ -100,7 +101,7 @@ Build `abigen` from go-ethereum v1.15.11 and check out `abidiff` at the exact
 commit above. Its CLI entry point is `src/cli.js` and needs Node 18 or newer.
 
 ```bash
-GOTOOLCHAIN=local CGO_ENABLED=0 go build -trimpath -o .tools/abigen github.com/ethereum/go-ethereum/cmd/abigen
+GOTOOLCHAIN=local CGO_ENABLED=0 GOBIN="$PWD/.tools" go install github.com/ethereum/go-ethereum/cmd/abigen@v1.15.11
 git clone --no-checkout https://github.com/jay-tank/abidiff.git .tools/abidiff
 git -C .tools/abidiff checkout c9488370c95cd0f9406d3fbec6aa26cc95c1f3b6
 node .tools/abidiff/src/cli.js --help
