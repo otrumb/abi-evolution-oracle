@@ -71,6 +71,9 @@ func Test_Workflows_pin_actions_and_enforce_least_privilege(t *testing.T) {
 	}
 
 	release := readFile(t, filepath.Join(root, ".github", "workflows", "release.yml"))
+	if !regexp.MustCompile(`(?m)^  release:\n(?:    #[^\n]*\n)*    if: \$\{\{ false \}\}$`).MatchString(release) {
+		t.Fatal("v0.1.1 publication, including drafts, must remain disabled pending separate authorization")
+	}
 	if strings.Count(release, "contents: write") != 1 {
 		t.Fatal("release workflow must grant write once")
 	}
@@ -120,8 +123,8 @@ func Test_Release_assets_and_checksums_are_exact(t *testing.T) {
 	script := readFile(t, filepath.Join(root, "scripts", "package-release.go"))
 	release := readFile(t, filepath.Join(root, ".github", "workflows", "release.yml"))
 	assets := []string{
-		"abi-evolution-oracle_0.1.0_linux_amd64.tar.gz",
-		"abi-evolution-oracle_0.1.0_windows_amd64.zip",
+		"abi-evolution-oracle_0.1.1_linux_amd64.tar.gz",
+		"abi-evolution-oracle_0.1.1_windows_amd64.zip",
 	}
 	for _, asset := range assets {
 		if strings.Count(script, asset) != 1 || strings.Count(release, asset) != 1 {
@@ -131,7 +134,7 @@ func Test_Release_assets_and_checksums_are_exact(t *testing.T) {
 	if strings.Contains(script, `current.archive: "SHA256SUMS"`) || strings.Contains(script, `hash.Sum(nil), "SHA256SUMS"`) {
 		t.Fatal("checksum manifest must not hash itself")
 	}
-	for _, required := range []string{"LICENSE", "README.md", "CGO_ENABLED=0", "GOARCH=amd64", "-trimpath", "v0.1.0"} {
+	for _, required := range []string{"LICENSE", "README.md", "CGO_ENABLED=0", "GOARCH=amd64", "-trimpath", "v0.1.1"} {
 		if !strings.Contains(script, required) {
 			t.Errorf("packager missing %q", required)
 		}
