@@ -27,6 +27,10 @@ go install github.com/otrumb/abi-evolution-oracle/cmd/abi-evolution-oracle@v0.1.
 
 For a pinned source checkout:
 
+Current source prepares a local v0.1.1 release candidate. Publication, including
+draft creation, remains disabled pending separate explicit authorization.
+The install command above refers to the published v0.1.0 release.
+
 Current source requires Go 1.25.0 or newer. CI and release builds pin Go 1.27.5,
 a supported stable patch released on December 8, 2026, listed in the
 [Go release history](https://go.dev/doc/devel/release#go1.27).
