@@ -16,3 +16,15 @@ evidence scoring, frozen corpus verification, archive extraction and smoke
 tests, checksum verification, line-ending materialization tests, and a clean
 repository with no configured remote. Final local gate results belong in the
 task closure report; public release remains a separate explicit action.
+
+## v0.1.1 local candidate (2026-12-20)
+
+Prepared from merged commit `0c0a702c2ad745b0e88e684c70e78915d97c6e34` in a
+separate detached worktree. Active release validators and archive names target
+v0.1.1; CI and release builds retain pinned Go 1.27.5. Local Windows packaging
+and verification are separate from Ubuntu validation and publication readiness.
+The publication job is unconditionally disabled, including draft creation,
+pending separate explicit user authorization. The historical v0.1.0 receipt in
+`publication-authorization.json`, frozen corpus and evidence, and prior release
+provenance remain unchanged. Exact local check results belong in the task
+closure report. No v0.1.1 publication authorization is recorded here.
