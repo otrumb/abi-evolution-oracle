@@ -71,8 +71,13 @@ func Test_Workflows_pin_actions_and_enforce_least_privilege(t *testing.T) {
 	}
 
 	release := readFile(t, filepath.Join(root, ".github", "workflows", "release.yml"))
-	if !regexp.MustCompile(`(?m)^  release:\n(?:    #[^\n]*\n)*    if: \$\{\{ false \}\}$`).MatchString(release) {
-		t.Fatal("v0.1.1 publication, including drafts, must remain disabled pending separate authorization")
+	if !strings.Contains(release, "    if: ${{ github.repository == 'otrumb/abi-evolution-oracle' && github.event_name == 'push' && github.ref == 'refs/tags/v0.1.1' }}") {
+		t.Fatal("draft creation must require owned repository and exact v0.1.1 tag push")
+	}
+	gate := strings.Index(release, "run: go test -count=1 ./internal/policy")
+	draft := strings.Index(release, `run: gh release create`)
+	if gate < 0 || draft < gate || strings.Contains(release, "gh release edit") {
+		t.Fatal("policy checks must pass before draft creation; publication remains manual")
 	}
 	if strings.Count(release, "contents: write") != 1 {
 		t.Fatal("release workflow must grant write once")

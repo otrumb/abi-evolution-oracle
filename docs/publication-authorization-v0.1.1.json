@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "state": "user_authorized",
+  "repository": "otrumb/abi-evolution-oracle",
+  "tag": "v0.1.1",
+  "base_main": "1e09bc0e3efbb0c854a1ca55165531ca9a3c6883",
+  "user_choice": "Phat hanh ca hai",
+  "authorization_pr": true,
+  "merge_authorization_pr": true,
+  "push_tag": true,
+  "create_draft": true,
+  "manual_publish": true,
+  "manual_publish_requires": "draft_assets_verified"
+}
