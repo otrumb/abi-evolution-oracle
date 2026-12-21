@@ -1,0 +1,48 @@
+name: Linux release smoke
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/linux-release-smoke.yml
+
+permissions:
+  contents: read
+
+env:
+  GIT_MASTER: "1"
+
+jobs:
+  linux-release-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Require Linux amd64
+        run: |
+          test "$(uname -s)" = Linux
+          test "$(uname -m)" = x86_64
+          test "$RUNNER_ARCH" = X64
+      - name: Check out exact v0.1.1 corpus source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: otrumb/abi-evolution-oracle
+          ref: b0d7d19242231f7a3a0614137686b6477a82bbdd
+          persist-credentials: false
+      - name: Download and verify published Linux binary
+        run: |
+          mkdir "$RUNNER_TEMP/abi-release-smoke"
+          archive="$RUNNER_TEMP/abi-release-smoke/abi-evolution-oracle_0.1.1_linux_amd64.tar.gz"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --tlsv1.2 --max-time 120 \
+            --output "$archive" \
+            https://github.com/otrumb/abi-evolution-oracle/releases/download/v0.1.1/abi-evolution-oracle_0.1.1_linux_amd64.tar.gz
+          # Independently verified release digest recorded in TODO.md at lines 3349-3351.
+          printf '267e273f77a95baf8769095c447dbacb394db6161ea533cf2a1843f809c62522  %s\n' "$archive" | sha256sum --check --strict
+          tar -xzf "$archive" -C "$RUNNER_TEMP/abi-release-smoke" abi-evolution-oracle
+      - name: Verify all 50 frozen corpus cases with released binary
+        run: |
+          output="$("$RUNNER_TEMP/abi-release-smoke/abi-evolution-oracle" verify-corpus)"
+          printf '%s\n' "$output"
+          test "$output" = 'corpus verified: total=50 directional=12 names=12 events=12 collisions=8 structural=6'
