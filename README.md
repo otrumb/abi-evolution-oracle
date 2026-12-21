@@ -27,8 +27,11 @@ go install github.com/otrumb/abi-evolution-oracle/cmd/abi-evolution-oracle@v0.1.
 
 For a pinned source checkout:
 
-Current source prepares a local v0.1.1 release candidate. Publication, including
-draft creation, remains disabled pending separate explicit authorization.
+Current source prepares a local v0.1.1 release candidate. Separate user approval
+is recorded in `docs/publication-authorization-v0.1.1.json`. The release workflow
+permits draft creation only for an exact v0.1.1 tag push on the owned repository,
+after policy checks and both OS/package validations pass. Publication remains
+manual after draft assets are verified.
 The install command above refers to the published v0.1.0 release.
 
 Current source requires Go 1.25.0 or newer. CI and release builds pin Go 1.27.5,

@@ -4,9 +4,11 @@ Local candidate from merged source `0c0a702c2ad745b0e88e684c70e78915d97c6e34`.
 Current source uses go-ethereum v1.17.0, golang.org/x/crypto v0.52.0, and
 golang.org/x/sys v0.45.0. CI and release builds pin Go 1.27.5.
 Frozen corpus, recorded experiment versions, and evidence remain unchanged.
-Publication, including draft creation, requires separate explicit authorization;
-the release job remains disabled. The historical v0.1.0 authorization does not
-authorize v0.1.1.
+Separate v0.1.1 authorization records the user's "Phat hanh ca hai" choice in
+`docs/publication-authorization-v0.1.1.json`. Draft creation requires the owned
+repository's exact v0.1.1 tag push, policy checks, both OS validations, and
+packaging. Publication remains manual after draft assets are verified.
+The historical v0.1.0 authorization does not authorize v0.1.1.
 
 ## Historical v0.1.0 release notes
 

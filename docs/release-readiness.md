@@ -28,3 +28,21 @@ pending separate explicit user authorization. The historical v0.1.0 receipt in
 `publication-authorization.json`, frozen corpus and evidence, and prior release
 provenance remain unchanged. Exact local check results belong in the task
 closure report. No v0.1.1 publication authorization is recorded here.
+
+## v0.1.1 separate authorization
+
+The user explicitly selected "Phat hanh ca hai" (publish both releases),
+including a separate ABI v0.1.1 authorization PR, merge, tag push, and publication
+after checking draft assets. Bridge is already published. This choice is
+recorded in `publication-authorization-v0.1.1.json`; it does not replace the
+historical receipt. No authorization timestamp or future merge SHA is asserted.
+
+Local preparation uses verified live main
+`1e09bc0e3efbb0c854a1ca55165531ca9a3c6883` in an isolated Windows worktree.
+The release job is scoped to `otrumb/abi-evolution-oracle`, `push`, and
+`refs/tags/v0.1.1`. It runs the existing policy suite against the exact source
+SHA before draft creation and still requires both OS validations and packaging.
+Release creation retains `--draft` and `--verify-tag`. A maintainer must verify
+the draft's two archives and SHA256SUMS before manually publishing; the workflow
+does not publish automatically. The local task performs no commit, push, PR,
+merge, tag, or release action. Corpus, evidence, and v0.1.0 remain unchanged.
