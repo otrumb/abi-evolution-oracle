@@ -48,25 +48,41 @@ go build -trimpath -o abi-evolution-oracle ./cmd/abi-evolution-oracle
 
 PowerShell uses `$env:GOTOOLCHAIN='local'` and `$env:CGO_ENABLED='0'`.
 
-## Minimal verify-corpus and score workflow
+## Verify the corpus and score frozen evidence
 
 From the [v0.1.1 source tree](https://github.com/otrumb/abi-evolution-oracle/tree/v0.1.1)
 root, use the installed CLI on `PATH` to validate the corpus and recompute its
 recorded score. The archive and `go install` do not install `corpus/` or
-`evidence/`. These commands need no `abigen`, `abidiff`, or RPC:
+`evidence/`. Use a new `evidence-score` directory for the copy so scoring leaves
+the checked-in evidence untouched. These commands need no `abigen`, `abidiff`, or RPC:
 
 ```bash
 abi-evolution-oracle verify-corpus
-abi-evolution-oracle score evidence evidence/gates.json
+test ! -e evidence-score &&
+  cp -R evidence evidence-score &&
+  abi-evolution-oracle score evidence-score evidence-score/gates.json
+```
+
+PowerShell:
+
+```powershell
+abi-evolution-oracle verify-corpus
+& {
+    if (Test-Path -LiteralPath 'evidence-score') { throw 'Choose a new evidence-score directory' }
+    Copy-Item -Recurse -LiteralPath 'evidence' -Destination 'evidence-score' -ErrorAction Stop
+    abi-evolution-oracle score evidence-score evidence-score/gates.json
+}
 ```
 
 For a smoke test from source, replace `abi-evolution-oracle` with
-`go run ./cmd/abi-evolution-oracle` in both commands. Both should exit `0`.
+`go run ./cmd/abi-evolution-oracle` in both CLI commands. Both should exit `0`.
 
 `verify-corpus` validates corpus shape, hashes, provenance, and expectations.
-`score` recomputes `evidence/score.json` from checked-in observations, baseline
-records, corpus verification, and gate input. It does not rerun the consumers
-or validate a new ABI pair.
+`score` writes `score.json` inside the given evidence directory
+(`evidence-score/score.json` here). It uses recorded observations, baseline
+records, corpus verification, and the supplied gate file. Those recorded gates
+belong to the frozen evidence, not to a fresh replay. `score` does not rerun
+the consumers or validate a new ABI pair.
 
 ## Experiment scope and internals
 
@@ -106,10 +122,11 @@ go run ./cmd/abi-evolution-oracle run /tmp/evidence /path/to/abidiff /path/to/ab
 Exit code `0` means command success, `1` means execution or validation failure,
 and `2` means invalid command usage.
 
-## Reproduce checked-in evidence
+## Replay probes and baseline separately
 
 Build `abigen` from go-ethereum v1.15.11 and check out `abidiff` at the exact
 commit above. Its CLI entry point is `src/cli.js` and needs Node 18 or newer.
+Use a new `evidence-replay` directory for fresh results.
 
 ```bash
 GOTOOLCHAIN=local CGO_ENABLED=0 GOBIN="$PWD/.tools" go install github.com/ethereum/go-ethereum/cmd/abigen@v1.15.11
@@ -117,8 +134,12 @@ git clone --no-checkout https://github.com/jay-tank/abidiff.git .tools/abidiff
 git -C .tools/abidiff checkout c9488370c95cd0f9406d3fbec6aa26cc95c1f3b6
 node .tools/abidiff/src/cli.js --help
 go run ./cmd/abi-evolution-oracle run evidence-replay .tools/abidiff/src/cli.js .tools/abigen
-go run ./cmd/abi-evolution-oracle score evidence evidence/gates.json
 ```
+
+`run` writes fresh `observations.jsonl` and `abidiff.jsonl` to `evidence-replay/`
+and prints its own summary, score, and verdict. It does not read the frozen
+gates or write `score.json`. The replay verdict is separate from the recorded
+verdict above; do not use `evidence/gates.json` to score fresh replay results.
 
 On Windows, use `.exe` for the `abigen` output. CI performs bounded full
 baseline replay on Ubuntu only. No live RPC, credentials, provider allowlist,
