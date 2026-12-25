@@ -137,9 +137,15 @@ go run ./cmd/abi-evolution-oracle run evidence-replay .tools/abidiff/src/cli.js 
 ```
 
 `run` writes fresh `observations.jsonl` and `abidiff.jsonl` to `evidence-replay/`
-and prints its own summary, score, and verdict. It does not read the frozen
-gates or write `score.json`. The replay verdict is separate from the recorded
-verdict above; do not use `evidence/gates.json` to score fresh replay results.
+and prints its summary, score, and verdict to stdout. On success it also explains
+on stderr that replay is partial: it lacks independent gate evidence such as
+determinism and test verification. Even when all probes and baselines pass, the
+replay can report `73/NO-GO` and exit `0`: the exit code reports command success,
+not a final technical verdict. Execution and validation errors still exit `1`.
+
+`run` does not read the frozen gates or write `score.json`. Use `score` with the
+recorded evidence and its gate file to reproduce the frozen `100/GO`; do not use
+`evidence/gates.json` to score fresh replay results.
 
 On Windows, use `.exe` for the `abigen` output. CI performs bounded full
 baseline replay on Ubuntu only. No live RPC, credentials, provider allowlist,

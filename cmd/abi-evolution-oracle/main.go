@@ -36,6 +36,7 @@ func main() {
 			os.Exit(1)
 		}
 		fmt.Printf("probes: D=%d N=%d E=%d C=%d S=%d baseline=%d score=%d verdict=%s\n", summary.Directional, summary.Names, summary.Events, summary.Collisions, summary.Structural, summary.Baselines, score.Score, score.TechnicalVerdict)
+		fmt.Fprintln(os.Stderr, "Replay score and verdict are provisional: independent gate evidence is missing. This is not a final verdict.")
 	case "probe-one":
 		if len(os.Args) != 4 {
 			fmt.Fprintln(os.Stderr, "usage: abi-evolution-oracle probe-one FIXTURE_ID ABIGEN")
