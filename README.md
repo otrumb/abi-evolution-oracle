@@ -19,27 +19,26 @@ ABI changes can affect decoding, generated Go bindings, and event layouts
 differently. Use the frozen cases to inspect those consumer-specific results
 and recompute the recorded experiment's score.
 
-## Install v0.1.0
+## Install v0.1.1
+
+Download the Windows amd64 or Linux amd64 archive and `SHA256SUMS` from
+[release v0.1.1](https://github.com/otrumb/abi-evolution-oracle/releases/tag/v0.1.1).
+Verify the archive hash against `SHA256SUMS`, then extract the CLI and put it on
+your `PATH`. The prebuilt CLI does not require Go.
+
+Or install the pinned Go module (Go 1.27.5 is the release toolchain):
 
 ```bash
-go install github.com/otrumb/abi-evolution-oracle/cmd/abi-evolution-oracle@v0.1.0
+go install github.com/otrumb/abi-evolution-oracle/cmd/abi-evolution-oracle@v0.1.1
 ```
 
-For a pinned source checkout:
-
-Current source prepares a local v0.1.1 release candidate. Separate user approval
-is recorded in `docs/publication-authorization-v0.1.1.json`. The release workflow
-permits draft creation only for an exact v0.1.1 tag push on the owned repository,
-after policy checks and both OS/package validations pass. Publication remains
-manual after draft assets are verified.
-The install command above refers to the published v0.1.0 release.
+### Build from source
 
 Current source requires Go 1.25.0 or newer. CI and release builds pin Go 1.27.5,
 a supported stable patch released on December 8, 2026, listed in the
 [Go release history](https://go.dev/doc/devel/release#go1.27).
 The module minimum is a compatibility floor, not a recommended security baseline;
 Go 1.25 is outside upstream support. Use Go 1.27.5 for source builds.
-These requirements describe current source, not the published v0.1.0 tag.
 
 ```bash
 export GOTOOLCHAIN=local
@@ -51,13 +50,18 @@ PowerShell uses `$env:GOTOOLCHAIN='local'` and `$env:CGO_ENABLED='0'`.
 
 ## Minimal verify-corpus and score workflow
 
-From the source checkout's repository root, validate the bundled corpus and
-recompute its recorded score. These commands need no `abigen`, `abidiff`, or RPC:
+From the [v0.1.1 source tree](https://github.com/otrumb/abi-evolution-oracle/tree/v0.1.1)
+root, use the installed CLI on `PATH` to validate the corpus and recompute its
+recorded score. The archive and `go install` do not install `corpus/` or
+`evidence/`. These commands need no `abigen`, `abidiff`, or RPC:
 
 ```bash
-go run ./cmd/abi-evolution-oracle verify-corpus
-go run ./cmd/abi-evolution-oracle score evidence evidence/gates.json
+abi-evolution-oracle verify-corpus
+abi-evolution-oracle score evidence evidence/gates.json
 ```
+
+For a smoke test from source, replace `abi-evolution-oracle` with
+`go run ./cmd/abi-evolution-oracle` in both commands. Both should exit `0`.
 
 `verify-corpus` validates corpus shape, hashes, provenance, and expectations.
 `score` recomputes `evidence/score.json` from checked-in observations, baseline
